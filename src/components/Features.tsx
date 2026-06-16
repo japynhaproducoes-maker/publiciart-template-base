@@ -1,4 +1,4 @@
-"use cap";
+"use client";
 import { motion } from "framer-motion";
 import { Bot, Zap, Lock } from "lucide-react";
 
