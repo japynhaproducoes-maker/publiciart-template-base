@@ -1,0 +1,25 @@
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${SITE_CONTAINER_NAME:-publiciart-site}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    expose:
+      - "3000"
+    networks:
+      - publiciart_web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-publiciart-site}.rule=Host(`${SITE_DOMAIN}`)"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-publiciart-site}.entrypoints=websecure"
+      - "traefik.http.routers.${TRAEFIK_ROUTER:-publiciart-site}.tls.certresolver=letsencrypt"
+      - "traefik.http.services.${TRAEFIK_SERVICE:-publiciart-site}.loadbalancer.server.port=3000"
+
+networks:
+  publiciart_web:
+    external: true
+    name: ${TRAEFIK_NETWORK:-nexus_proxy}
