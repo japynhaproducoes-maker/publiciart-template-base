@@ -1,0 +1,13 @@
+{
+  "cliente": "Nome do Cliente",
+  "projeto": "publiciart-exemplo-site",
+  "dominio": "exemplo.com.br",
+  "agencia": "Publiciart",
+  "tipo": "site institucional",
+  "stack": "Next.js",
+  "deploy": "Docker Compose",
+  "proxy": "Traefik",
+  "rede": "nexus_proxy",
+  "status": "desenvolvimento",
+  "observacoes": "Copie este arquivo para SITE.json e preencha com os dados reais do projeto."
+}
